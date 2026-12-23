@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77", "pybind11>=2.13"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "engine-sim-lab"
+version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-Cantera.txt"]
+readme = "README.md"
+description = "Crank-angle engine experiments, desktop instruments and exhaust acoustics"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.1",
+    "scipy>=1.14",
+    "PySide6>=6.8,<6.11",
+    "moderngl>=5.11,<6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+engine-sim = "enginesim.__main__:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "setup.py" }, { file = "native/*.cpp" }, { file = "native/*.hpp" }]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]

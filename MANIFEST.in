@@ -1,0 +1,6 @@
+include native/cycle.hpp
+include uv.lock HANDOVER.md AGENTS.md
+recursive-include docs *.md *.png
+recursive-include benchmarks *.py *.csv *.md
+recursive-include src/enginesim/icons *.svg
+recursive-include tools *.py *.md
