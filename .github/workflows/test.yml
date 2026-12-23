@@ -22,3 +22,4 @@ jobs:
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync python -m pytest -q
       - run: uv run --no-sync python benchmarks/predict.py
+      - run: uv run --no-project --python 3.12 --with cantera==3.2.0 python benchmarks/compression.py

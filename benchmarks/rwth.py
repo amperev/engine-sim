@@ -50,7 +50,7 @@ def inputs(mp=1):
     }
 
 
-def _volume(angle):
+def volume(angle):
     theta = math.radians(angle)
     radius = STROKE / 2
     distance = (
@@ -63,7 +63,7 @@ def _volume(angle):
 
 def _work(trace):
     """Gas work in J using absolute cylinder pressure and ordered volume increments."""
-    pv = [(p, _volume(a)) for a, p in trace]
+    pv = [(p, volume(a)) for a, p in trace]
     return math.fsum((p + q) / 2 * (w - v) for (p, v), (q, w) in itertools.pairwise(pv))
 
 

@@ -172,6 +172,19 @@ These estimates depend on how the experimenters inferred heat release.
 The model covers 10–90% in **23.52°** every time. That is the middle
 portion of the 48° curve. The large spread motivated a separate check.
 
+## Pressure error audit
+
+The [sensitivity and compression report](../docs/pressure-audit.md) records
+the input provenance, common perturbation set, energy residual, CA10/50/90
+checks and the separate Cantera calculation. The baseline prediction above
+is unchanged. See [additional combustion sources](../docs/combustion-sources.md)
+for independent timing evidence, access limits and conditions kept in reserve.
+
+```sh
+uv run --no-sync python benchmarks/sensitivity.py --csv sensitivity.csv
+uv run --no-project --python 3.12 --with cantera==3.2.0 python benchmarks/compression.py
+```
+
 ## Follow-up on mixture strength
 
 Does a change in hydrogen mixture strength affect the rate of flame

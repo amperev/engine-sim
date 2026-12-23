@@ -25,6 +25,7 @@ engine-sim = "enginesim.__main__:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.uv]
 cache-keys = [{ file = "pyproject.toml" }, { file = "setup.py" }, { file = "native/*.cpp" }, { file = "native/*.hpp" }]

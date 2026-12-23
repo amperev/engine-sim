@@ -69,6 +69,8 @@ Power and torque are **indicated** gas values before mechanical losses. The solv
 
 [Measured data and reproduction steps](benchmarks/README.md) separate integration checks from prediction. The fixed-duration burn misses peak pressure badly near stoichiometric hydrogen conditions. The current evidence covers only selected operating points on one measured engine.
 
+The [pressure audit](docs/pressure-audit.md) compares 28 runs and a separate Cantera compression calculation. Halving the burn duration helped at two mixture conditions and hurt the other two. See [combustion sources and reserved cases](docs/combustion-sources.md) before changing the law.
+
 ![Measured versus predicted hydrogen cylinder pressure at four operating points](docs/pressure.png)
 
 - [Research index and open questions](docs/research.md)

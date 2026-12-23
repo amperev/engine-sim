@@ -16,6 +16,7 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
 .venv/bin/python benchmarks/predict.py
+.venv/bin/python benchmarks/sensitivity.py
 ```
 
 Rebuild with `uv sync --locked --reinstall-package engine-sim-lab` after native edits if the editable extension is stale. Check the distribution name in pyproject.toml. Qt needs a graphical session for interactive use. Offscreen tests require Mesa EGL with OpenGL 3.3.
