@@ -27,3 +27,9 @@ Each invocation consumes normal account usage, can edit the checkout, and uses t
 The [install script and start skill](cloud-setup.md) are included for inspection. The Cloud onboarding skill uses a permissioned operation to save an environment configuration draft. Review the draft before applying it to future workspaces. The script checks for pyproject.toml and uv.lock in /workspace/engine-sim, selects GCC, uses system certificate roots and caches under /workspace, runs `uv sync --locked` to build the native module and install the pinned environment, then runs the headless CLI and offscreen test suite. The shell stops on an error or unset variable. Dependency installation can access package servers and execute build steps.
 
 The start skill is written guidance for future agents. It explains which checkout and docs to use, how to rebuild, check numerical closure, run pressure comparisons and start Qt from the graphical desktop. Neither part publishes the project, edits the remote, registers a daemon or schedules follow-up tasks.
+
+## Git compatibility
+
+GitHub reports SHA-256 as this repository's Git object format. Use a current Git client and clone the existing remote when setting up a new machine. Check with `git rev-parse --show-object-format`. The initial empty Cloud checkout used SHA-1, so its first commits were transferred through a separate SHA-256 bare repository with Git fast-export and fast-import. The same files have different commit IDs in those two histories. Use the GitHub commit IDs when referencing published commits.
+
+If a legacy checkout cannot fetch or push because its format differs, preserve the local tree, clone the remote into a separate directory and transfer only reviewed changes. Never change the object format of a populated checkout in place. Use ordinary fast-forward pushes and check the remote tip first.
